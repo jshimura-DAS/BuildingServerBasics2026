@@ -4,6 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.Events;   // 追加（第09週）：UnityEventを使うために必要
 
 public class ScoreClient : MonoBehaviour
 {
@@ -11,6 +12,9 @@ public class ScoreClient : MonoBehaviour
     [SerializeField] private TMP_InputField nameField;
     [SerializeField] private TMP_InputField scoreField;
     [SerializeField] private TMP_Text resultText;
+
+    // 登録が成功したときに呼ばれる（第09週：ランキングの更新に使用）
+    public UnityEvent onRegistered = new UnityEvent();
 
     private bool isSending = false;
 
@@ -96,6 +100,7 @@ public class ScoreClient : MonoBehaviour
         if (request.result == UnityWebRequest.Result.Success)
         {
             resultText.text = $"登録成功: id={response.id}, name={response.name}, score={response.score}";
+            onRegistered?.Invoke();  // 第09週：登録成功時にUnityEventを発火
             return;
         }
 
