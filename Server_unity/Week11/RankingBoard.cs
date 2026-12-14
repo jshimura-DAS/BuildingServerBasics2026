@@ -18,6 +18,8 @@ public class RankingBoard : MonoBehaviour
     [SerializeField] private TMP_InputField myNameField;   // 自分の名前（ハイライト用。任意）
     [SerializeField] private Button fetchButton;
 
+    [SerializeField] private ApiKeyConfig apiKeyConfig;     // 第11週：APIキーの設定 ScriptableObject
+
     private bool isFetching = false;
     private readonly List<TMP_Text> rows = new List<TMP_Text>();
 
@@ -41,12 +43,20 @@ public class RankingBoard : MonoBehaviour
 
     private IEnumerator FetchRanking()
     {
+        // 第11週：APIキーの設定がされていない場合は取得しない
+        if (apiKeyConfig == null || string.IsNullOrWhiteSpace(apiKeyConfig.ApiKey))
+        {
+            ShowError("APIキー設定AssetをInspectorで割り当ててください。");
+            yield break;
+        }
+
         isFetching = true;
         SetButtonInteractable(false);
         SetStatus("取得中...", Color.white);
 
         using (UnityWebRequest request = UnityWebRequest.Get($"{baseUrl}?limit={limit}"))
         {
+            request.SetRequestHeader("X-API-Key", apiKeyConfig.ApiKey); // 第11週：APIキーをヘッダに追加
             request.timeout = 10;
             yield return request.SendWebRequest();
 
