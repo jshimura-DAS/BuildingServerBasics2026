@@ -23,6 +23,8 @@ public class ScoreClient : MonoBehaviour
     [SerializeField] private float cooldownSeconds = 3f;            // 通常の送信後の待ち時間
     [SerializeField] private float rateLimitCooldownSeconds = 10f;  // 429を受けたときの待ち時間
 
+    [SerializeField] private ApiKeyConfig apiKeyConfig; // 第11週：APIキーの設定 ScriptableObject
+
     // 登録が成功したときに呼ばれる（第09週：ランキングの更新に使用）
     public UnityEvent onRegistered = new UnityEvent();
 
@@ -79,6 +81,13 @@ public class ScoreClient : MonoBehaviour
 
     private IEnumerator PostScore(string playerName, int score)
     {
+        // 第11週：APIキーの設定がされていない場合は送信しない
+        if (apiKeyConfig == null || string.IsNullOrWhiteSpace(apiKeyConfig.ApiKey))
+        {
+            resultText.text = "APIキー設定AssetをInspectorで割り当ててください。";
+            yield break;
+        }
+
         isSending = true;
         SetSubmitInteractable(false);
         resultText.text = "送信中...";
@@ -92,6 +101,7 @@ public class ScoreClient : MonoBehaviour
             request.uploadHandler = new UploadHandlerRaw(body);
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Content-Type", "application/json");
+            request.SetRequestHeader("X-API-Key", apiKeyConfig.ApiKey);     // 第11週：APIキーをヘッダに追加
             request.timeout = 10;
 
             yield return request.SendWebRequest();
