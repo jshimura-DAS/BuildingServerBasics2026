@@ -152,9 +152,10 @@ MonoBehaviour:
   nameField: {fileID: 1334318372}
   scoreField: {fileID: 1389999266}
   resultText: {fileID: 307217305}
-  submitButton: {fileID: 0}
+  submitButton: {fileID: 250194021}
   cooldownSeconds: 3
   rateLimitCooldownSeconds: 10
+  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
   onRegistered:
     m_PersistentCalls:
       m_Calls: []
@@ -1316,6 +1317,7 @@ MonoBehaviour:
   statusText: {fileID: 1031719494}
   myNameField: {fileID: 1334318372}
   fetchButton: {fileID: 1858632186}
+  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
 --- !u!4 &994326093
 Transform:
   m_ObjectHideFlags: 0
