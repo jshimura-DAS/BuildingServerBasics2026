@@ -66,17 +66,17 @@ public static class CreateScoreUi
         // 通信担当オブジェクト
         GameObject clientObj = new GameObject("ScoreClient");
         Undo.RegisterCreatedObjectUndo(clientObj, "Create Score UI");
-        ScoreClient client = clientObj.AddComponent<ScoreClient>();
+        //ScoreClient client = clientObj.AddComponent<ScoreClient>();
 
-        SerializedObject so = new SerializedObject(client);
-        so.FindProperty("nameField").objectReferenceValue = nameField;
-        so.FindProperty("scoreField").objectReferenceValue = scoreField;
-        so.FindProperty("resultText").objectReferenceValue = resultText;
-        so.ApplyModifiedProperties();
+        //SerializedObject so = new SerializedObject(client);
+        //so.FindProperty("nameField").objectReferenceValue = nameField;
+        //so.FindProperty("scoreField").objectReferenceValue = scoreField;
+        //so.FindProperty("resultText").objectReferenceValue = resultText;
+        //so.ApplyModifiedProperties();
 
         // ボタンのOnClickに登録
         Button button = buttonObj.GetComponent<Button>();
-        UnityEventTools.AddPersistentListener(button.onClick, client.OnSubmitClicked);
+        //UnityEventTools.AddPersistentListener(button.onClick, client.OnSubmitClicked);
 
         EditorSceneManager.MarkSceneDirty(canvasObj.scene);
         Selection.activeGameObject = clientObj;
