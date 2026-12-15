@@ -145,16 +145,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 227233622}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92e6748caa34db54a94a6d25f98d25cc, type: 3}
+  m_Script: {fileID: 11500000, guid: 2a0af30dd978d2a4ba3ef7c9589c54de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreClient
-  url: http://172.25.91.197:5000/api/scores
+  url: http://172.25.21.149:5000/api/scores
   nameField: {fileID: 1334318372}
   scoreField: {fileID: 1389999266}
   resultText: {fileID: 307217305}
   submitButton: {fileID: 250194021}
   cooldownSeconds: 3
   rateLimitCooldownSeconds: 10
+  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
   onRegistered:
     m_PersistentCalls:
       m_Calls: []
@@ -1289,7 +1290,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 994326093}
-  - component: {fileID: 994326092}
+  - component: {fileID: 994326094}
   m_Layer: 0
   m_Name: RankingBoard
   m_TagString: Untagged
@@ -1297,26 +1298,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &994326092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 994326091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af376c914e25f254d9282edd51be2bcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RankingBoard
-  baseUrl: http://172.25.21.149:5000/api/ranking
-  limit: 10
-  listContent: {fileID: 1079206149}
-  rowPrefab: {fileID: 6447796263199147605, guid: 6afc5457ca2877940a9f5d7c2ccda472, type: 3}
-  statusText: {fileID: 1031719494}
-  myNameField: {fileID: 1334318372}
-  fetchButton: {fileID: 1858632186}
-  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
 --- !u!4 &994326093
 Transform:
   m_ObjectHideFlags: 0
@@ -1332,6 +1313,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &994326094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994326091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cae341ed30820664db88884baddfced9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RankingBoard
+  baseUrl: http://172.25.21.149:5000/api/ranking
+  limit: 10
+  listContent: {fileID: 1833151654}
+  rowPrefab: {fileID: 6447796263199147605, guid: 6afc5457ca2877940a9f5d7c2ccda472, type: 3}
+  statusText: {fileID: 1031719494}
+  myNameField: {fileID: 1334318372}
+  fetchButton: {fileID: 1858632186}
+  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
 --- !u!1 &1031719492
 GameObject:
   m_ObjectHideFlags: 0
@@ -3365,7 +3366,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 994326092}
+      - m_Target: {fileID: 994326094}
         m_TargetAssemblyTypeName: RankingBoard, Assembly-CSharp
         m_MethodName: OnFetchClicked
         m_Mode: 1
