@@ -148,14 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92e6748caa34db54a94a6d25f98d25cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreClient
-  url: http://172.25.21.65:5000/api/scores
+  url: http://172.25.91.197:5000/api/scores
   nameField: {fileID: 1334318372}
   scoreField: {fileID: 1389999266}
   resultText: {fileID: 307217305}
   submitButton: {fileID: 250194021}
   cooldownSeconds: 3
   rateLimitCooldownSeconds: 10
-  apiKeyConfig: {fileID: 11400000, guid: 15451ebc1eb92dc4b8185c11e022764f, type: 2}
   onRegistered:
     m_PersistentCalls:
       m_Calls: []

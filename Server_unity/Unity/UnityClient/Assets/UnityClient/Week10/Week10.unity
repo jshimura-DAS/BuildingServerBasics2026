@@ -145,14 +145,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 227233622}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 92e6748caa34db54a94a6d25f98d25cc, type: 3}
+  m_Script: {fileID: 11500000, guid: 20aabfec4b3b3cf40af679adc345f7fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreClient
-  url: http://172.25.21.65:5000/api/scores
+  url: http://172.25.91.197:5000/api/scores
   nameField: {fileID: 1334318372}
   scoreField: {fileID: 1389999266}
   resultText: {fileID: 307217305}
-  submitButton: {fileID: 0}
+  submitButton: {fileID: 250194021}
   cooldownSeconds: 3
   rateLimitCooldownSeconds: 10
   onRegistered:
